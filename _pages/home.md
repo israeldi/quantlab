@@ -53,6 +53,7 @@ Each agenda preserves the original meeting topics and links to available worksho
 - [Workshop handouts and slides]({{ '/files/' | relative_url }}) include the FactSet and Bloomberg handout and the *RiskMetrics Journal*.
 - [Quantitative finance projects]({{ '/projects/' | relative_url }}) cover portfolio modeling and backtesting expected shortfall.
 - [Historical career and interview resources](https://pbenson.github.io/) were collected by Peter Benson.
+- [Historical quantitative finance program notes]({{ '/program/' | relative_url }}) preserve the program goals and course sequences recorded in the workshop archive.
 - [U-M’s Quantitative Finance and Risk Management program](https://sites.lsa.umich.edu/quant/) has current curriculum and admissions information.
 - [Israel Diego’s learning guides](https://israeldi.github.io/practice/) include free Python, SQL, and quantitative finance examples.
 - [Quant Lab’s GitHub repository](https://github.com/israeldi/quantlab) contains the workshop source and files.
