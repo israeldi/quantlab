@@ -22,8 +22,11 @@ sidebar:
 4. This week [in the markets](https://www.bloomberg.com). Watch [the yield curve](https://www.bloomberg.com/news/articles/2018-11-16/don-t-take-your-eyes-off-the-yield-curve).
 https://pbenson.github.io/docs/quantTechnicalQuestions/quantTechnicalQuestions.pdf
 5. Yield curve bootstrapping recap. For more information, read [Hagan and West](../files/Readings/HaganWest.pdf).
-6. Recreational math and computing with numpy. Watch graphing a times table on a circle.
-{% include video id="qhbuKbxJsk8" provider="youtube" %}
+6. Recreational math and computing with NumPy. Watch [Times Tables, Mandelbrot and the Heart of Mathematics](https://www.youtube.com/watch?v=qhbuKbxJsk8) by Mathologer, then [open Israel Diego’s times-table notebook](https://github.com/israeldi/quantlab/blob/a3d4fb38798430dac3844ceb9ea4209db6d07039/notebooks/Times%20table%20on%20a%20circle.ipynb).
+<!-- Courtesy of embedresponsively.com //-->
+<div class="responsive-video-container">
+  <iframe src="https://www.youtube-nocookie.com/embed/qhbuKbxJsk8" title="Times Tables, Mandelbrot and the Heart of Mathematics by Mathologer" frameborder="0" allowfullscreen=""></iframe>
+</div>
 
 
 ### 2018-11-09
