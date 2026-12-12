@@ -10,7 +10,7 @@ sidebar:
 ---
 
 For Winter 2020, we will meet on Mondays, 11:30-12:50am in USB 2234.
-Link to Market Report [Sign-up Sheet](https://drive.google.com/open?id=16_e3mBSmYeCeqY5shdFUJueLelYQh1oSRzuYfmUc2_Y)
+This page preserves the Winter 2020 workshop agendas. The market report sign-up has closed.
 
 ### Meeting agenda
 

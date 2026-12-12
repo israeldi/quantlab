@@ -45,7 +45,7 @@ marble?
 1. **Quant Interview Questions**
   - Warm-up: In informal teams, work on [interview problem 3.4](../files/quantTechnicalQuestions/quantTechnicalQuestions.pdf).
   
-2. [Market report](https://drive.google.com/open?id=1JqJYgr9nvOzBhqCGEzJxZbX05U-jGJaL)
+2. [Download the September 19 market report (PowerPoint)](/quantlab/files/Market%20Reports/Market%20Update%209.19.19.pptx)
 
 3. **Python**:
   - Practice [List Comprehensions](https://www.learnpython.org/en/List_Comprehensions)

@@ -36,7 +36,7 @@ sidebar:
 
 2. Friends flipping coins, problem 3.21 from [Quant Technical Interview Questions](../files/quantTechnicalQuestions/quantTechnicalQuestions.pdf). If you need to install Java and Eclipse, see last meeting's instructions.
 
-3. Some important Java collections: Lists. See [HRList](https://github.com/pbenson/Quant-java/tree/master/eclipse-workspace) for source. [Maps](https://www.hackerrank.com/challenges/phone-book/problem), and [HashSets](https://www.hackerrank.com/challenges/java-hashset/problem). Along the way, learn a little bit about Java interfaces.
+3. Some important Java collections: Lists. See the [Java List documentation](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html). [Maps](https://www.hackerrank.com/challenges/phone-book/problem), and [HashSets](https://www.hackerrank.com/challenges/java-hashset/problem). Along the way, learn a little bit about Java interfaces.
 
 4. Market Review
 
@@ -51,7 +51,7 @@ sidebar:
 
 3. [HackerRank Java Intro](https://www.hackerrank.com/domains/java/java-introduction) reading via [Scanner](https://www.hackerrank.com/challenges/java-stdin-and-stdout-1/problem).
 
-4. We implement the Alex and Beth Coin flipping problem from last week in both [Python](https://github.com/pbenson/Quant-python) and [Java](https://github.com/pbenson/Quant-java), and compare the implementations.
+4. We implement the Alex and Beth Coin flipping problem from last week in both [Python](https://github.com/pbenson/Quant-python/tree/master/AlexBethCoinFlipper) and Java, and compare the implementations.
 
 5. Market Review
 
@@ -77,7 +77,7 @@ sidebar:
 
 ### Jan 26, 2018
 
-1. Brainteasers: How many footballs are needed to fill Michigan Stadium? How many cows are in Mexico? How much of the water from [Archimedes' famous bath](http://archimedespalimpsest.org/images/kaltoon/) is in my coffee? Practice using [Fermi Questions](../fermi).
+1. Brainteasers: How many footballs are needed to fill Michigan Stadium? How many cows are in Mexico? How much of the water from Archimedes’ famous bath is in my coffee? Practice using [Fermi Questions](../fermi).
 
 2. Coding warmup: [Project Euler problem 81](https://projecteuler.net/problem=81). Does this look familiar?
 

@@ -14,12 +14,12 @@ sidebar:
 1. **Quant Interview Questions**
 - I guessed $3$ natural numbers - $x,y,z$. You can ask me $2$ sums of these numbers with any integer coefficients - $(a,b,c)$. That is, you give me $a, b, \textrm{and } c$ and I tell you the result of the expression $ax+by+cz$. Seeing the answer, you then give me the $2$-nd triplet of $(a,b,c)$ and I will tell you $ax+by+cz$. Give me an algorithm to find $x,y$ and $z$.
  
-2. [Market report](https://drive.google.com/open?id=1o8PeSkgVwssWBqNZ2EJE6kacm9znOFfn)
+2. [Market report](https://israeldi.github.io/quantlab/files/Market%20Reports/Market%20Update%204.19.pptx)
 
 3. **Jane Street Puzzle April 2019**:
   - What is Sudoku? Let's walk through a brief [Intro](https://www.sudokukingdom.com/very-easy-sudoku.php)
-  - Check out the [Jane Street puzzle](https://www.janestreet.com/puzzles/current-puzzle/)
-  - Download the python file for Sudoku solver [sudoku.py](https://drive.google.com/open?id=1cyvr1cDfU1_zix4gDvbHnors6Soxrk3z), [Solution]()
+  - Check out the [April 2019 Jane Street puzzle](https://israeldi.github.io/quantlab/files/Jane%20Street%20Puzzles/April%202019/Remote%20Sudoku.pdf)
+  - Download the python file for Sudoku solver [sudoku.py](https://github.com/israeldi/quantlab/blob/7673cf5088bfa730114e344b3752b3b01150bcc7/files/Jane%20Street%20Puzzles/April%202019/sudoku.py) and see the [published solution](https://www.janestreet.com/puzzles/remote-sudoku-solution/)
   - Below you can find a good explanation of this algorithm!
 {% include video id="JzONv5kaPJM" provider="youtube" %}
 
@@ -30,10 +30,10 @@ sidebar:
 - Suppose the current price of a stock 100. The price has probability 70% of increasing to 110 and probability 30% of declining to 90 in one year. Assume the risk-free rate is 5%. Calculate the value of a call option struck at 100 that matures in one year to four decimal places. 
 - There are $3$ random variables $X, Y$ and $Z$. The correlation between $X$ and $Y$ is $0.8$ and correlation between $X$ and $Z$ is $0.5$. Calculate the minimum correlation between $Y$ and $Z$, to four decimal places.
  
-2. [Market report](https://drive.google.com/file/d/0B1TpyFCyvQuGX3BHRnNkNS0tNWFIWEJiRHRCQXY4R3lfNkF3/view?usp=sharing)
+2. [Market report](https://israeldi.github.io/quantlab/files/Market%20Reports/Market%20Update%204.6.pptx)
 
 3. **Data Incubator Questions (Section 2)**:
-  - Download the jupyter notebook [Data Incubator 2](https://nbviewer.jupyter.org/github/israeldi/friday-workshop/blob/master/files/Data%20Incubator/data_incubator_challenge.ipynb) and answer the questions accordingly. [Solution 2]()
+  - Download the jupyter notebook [Data Incubator 2](https://nbviewer.jupyter.org/github/israeldi/friday-workshop/blob/master/files/Data%20Incubator/data_incubator_challenge.ipynb) and answer the questions accordingly. [Section 2 notebook](https://github.com/israeldi/quantlab/blob/7673cf5088bfa730114e344b3752b3b01150bcc7/files/Data%20Incubator/Section%202%20-%20Circular%20Road.ipynb)
   
 
 ### 2019-03-29 
@@ -42,7 +42,7 @@ sidebar:
 - A company hosts a dinner for mothers with at least one son. If Mrs. Tang  has two children, what is the probability that she has two boys?
 - There are 20 balls numbered 1-20. Suppose we draw 5 of them (with replacement). ***1.*** What is the probability that all $5$ balls are in strictly increasing order (i.e. $5, 7, 14, 16, 19$)? ***2.*** What about the probability that all $5$ balls are in non-decreasing order? **Note:** This problem is more difficult. For a hint, consider the sequences with $2$ balls that are the same and count how many ways this can happen. Then proceed to calculate the number of ways you can have $3$ balls all the same and so on.
 
-2. [Market report](https://drive.google.com/open?id=1Epj5Wh4SgM3Qh0xw1Pm2R20XjvbewRl9)
+2. [Market report](https://israeldi.github.io/quantlab/files/Market%20Reports/Market%20Update%203.29.pptx)
 
 3. **Data Incubator Questions (Section 1)**:
   - Download the jupyter notebook [Data Incubator 1](https://nbviewer.jupyter.org/github/israeldi/friday-workshop/blob/master/files/Data%20Incubator/data_incubator_challenge.ipynb) and answer the questions accordingly. [Solution 1](https://nbviewer.jupyter.org/github/israeldi/friday-workshop/blob/master/files/Data%20Incubator/Section%201%20-%20The%20New%20York%20City%20Fire%20Department%20Solutions.ipynb)
@@ -54,11 +54,11 @@ sidebar:
 - Assume a Black-Scholes with no dividends. Consider a standard European call struck at-the-money with one year to maturity. If the interest rate is $r = 0.06$, is the option's delta greater or less than $0.5$? What does it depend on?
 - Two standard options have exactly the same features, except that one has long maturity, and the other has short maturity. Which one has the higher gamma?
 
-2. [Market report](https://drive.google.com/open?id=1lxRv4fUasbsgDnAK3cre2_3LtoSLaOJX)
+2. [Market report](https://israeldi.github.io/quantlab/files/Market%20Reports/Market%20Update%203.22.pptx)
 
 3. Finish SQL exercises from last week:
   - SQL lecture [presentation](https://jbhender.github.io/Stats506/F18/Intro_to_SQL.html) from Stats 506
-  - [SQL Exercises](https://drive.google.com/file/d/17wOqwUBZIrp_CuQEEcnGBUI8gP7nAlwB/view?usp=sharing), [Solutions](https://drive.google.com/open?id=1uk8tcs-4t2zkifx7v9cVszXZTkKTwqlU)
+  - The original exercise and solution files are unavailable. Try the [worked SQL retention exercise](https://israeldi.github.io/practice/sql-day-7-retention/) for additional practice.
 
 
 ### 2019-03-15
@@ -72,7 +72,7 @@ sidebar:
 
 3. **Introduction to SQL**
   - [SQL lecture](https://jbhender.github.io/Stats506/F18/Intro_to_SQL.html) from Stats 506
-  - [SQL Exercises](https://drive.google.com/file/d/17wOqwUBZIrp_CuQEEcnGBUI8gP7nAlwB/view?usp=sharing), [Solutions](https://drive.google.com/open?id=1uk8tcs-4t2zkifx7v9cVszXZTkKTwqlU)
+  - The original exercise and solution files are unavailable. Try the [worked SQL retention exercise](https://israeldi.github.io/practice/sql-day-7-retention/) for additional practice.
 
 ### 2019-02-22
 1. Warmup problem(s):
@@ -87,7 +87,7 @@ A drunk man is at the $36$th meter of a $100$ meter long bridge. He has equal ch
 - **Chocolate Bars** : There is a $6$x$8$ rectangular chocolate bar made up of small $1$x$1$ bits. We want to break it into the $48$ bits. We can break one piece of chocolate horizontally or vertically, but cannot break two pieces together! What is the minimum number of breaks required?
 - **Square Infection** : An infection spreads among the squares of an $n\times n$ checkerboard in the following manner. If a square has two or more infected neighbors, it becomes infected itself. (Each square has at most $4$ neighbors only!). Prove that you cannot infect the whole board if you begin with fewer than $n$ infected squares.
 
-2. [Market report](https://drive.google.com/open?id=1TQY6seONGz4L1ALpk2x3g5QOm_WrDY_5)
+2. [Market report](https://israeldi.github.io/quantlab/files/Market%20Reports/Market%20Update%202.14.pptx)
 
 3. Revisit basic data structures in Python and take a look at [algorithm problems](https://nbviewer.jupyter.org/github/dlu-umich/dlu-umich.github.io/blob/master/friday-workshop/Basic%20Data%20Structure%20%26%20Algo.ipynb): 
 - **Two Sum problem** : see how selecting a good data structure help with efficiency; 
@@ -136,5 +136,5 @@ A drunk man is at the $36$th meter of a $100$ meter long bridge. He has equal ch
 - 2018 Problem: [Momentum vs option strategies](../competitions/iaqf/IAQFCompetitionProblem2018.pdf)
 - 2019 Problem: What do you think it could be? Think-pair-share.
 - [Winning papers](https://www.iaqf.org/news/news_detail/49)
-5. There is a [Quantopian contest](https://www.quantopian.com/contest/university-quant-finance-competition) starting Jan 31st.
+5. The Quantopian University Quant Finance Competition was scheduled to start January 31.
 6. There are 4 red and 4 black marbles in a bag. Draw one at time. If you have drawn more black than red, winnings are the number of black marbles in excess of red. Otherwise, you get nothing. Quit at any time. What is your optimal strategy?

@@ -29,7 +29,7 @@ https://pbenson.github.io/docs/quantTechnicalQuestions/quantTechnicalQuestions.p
 1. Warmup: You flip a fair coin 100 times. What is the probability you flip an even number of heads? Prove your answer.
 2. [Fermi Problem](../fermi): How many tires are sold in the US per year?
 3. [Fermi Problem](../fermi): How much does the average taxpayer pay in interest on US Debt? [US Debt Clock](http://www.usdebtclock.org)
-4. Discussion of [US Treasury auctions](https://www.treasurydirect.gov/indiv/products/prod_auctions_glance.htm).
+4. Discussion of [US Treasury auctions](https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/).
 5. This week [in the markets](https://www.bloomberg.com).
 6. Last time, we learned about pulling US Treasury interest rates into `pandas`. Now, we will use that data to build the instantaneous forward rate curve, and generate the yield curve. Start with [this template](../notebooks/Building a yield curve (short end)-template.ipynb).
 
@@ -43,7 +43,7 @@ https://pbenson.github.io/docs/quantTechnicalQuestions/quantTechnicalQuestions.p
 
 ### 2018-10-19
 1. Introduction to Quantopian. Familiarization with research notebooks and online help.
-2. All sample tatistics fromhave sample bias, and we would like to have a window around our statistic with a probability that the actual value of the statistic. As an example, we complete the notebook exercises given in [Noise in sample correlations](https://www.quantopian.com/posts/noise-in-sample-correlations)
+2. We used Quantopian’s “Noise in sample correlations” exercise to discuss sampling variability and confidence intervals. The original notebook is no longer available.
 
 ### 2018-10-05
 1. Homework: Let $U$ be standard uniform. Given $n$ observations of $U$, what is the distribution of the $k$-th order statistic?
@@ -55,10 +55,7 @@ https://pbenson.github.io/docs/quantTechnicalQuestions/quantTechnicalQuestions.p
 
 ### 2018-09-28
 - Pick up where we left off on page 6 of [Risk Management Primer](../files/Risk Management Primer/RiskManagementPrimer.pdf)
-- Advertisement for Cubist Systematic Strategies
-    - [Machine Learning Researcher Intern](https://careers.point72.com/CSJobDetail?jobName=machine-learning-researcher-intern&jobCode=CSS-0002498&retURL=/CSCareerSearch?filters=_business=cubist_experience=interns%20and%20entry%20level)
-    - [Quant Monitoring Specialist](https://careers.point72.com/CSJobDetail?jobName=quant-monitoring-specialist&jobCode=CSS-0002144&retURL=/CSCareerSearch)
-    - [Quantitative Researcher Intern](https://careers.point72.com/CSJobDetail?jobName=quantitative-researcher-intern&jobCode=CSS-0000570&retURL=/CSCareerSearch)
+- We reviewed three Cubist Systematic Strategies roles in machine learning research, quantitative research, and quantitative monitoring. See [Cubist’s current careers page](https://point72.com/cubist/).
     
 ### 2018-09-05
 1. If you haven’t already done so, install vscode (Visual Studio Code) with Anaconda. I couldn’t find a way to incrementally install it, so you can simply download and install Anaconda again. At the end of the install, it will ask you if you want to install Visual Studio Code.

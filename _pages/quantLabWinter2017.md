@@ -30,7 +30,7 @@ sidebar:
 
 1. We will complete HackerRank's [Cracking the Coding Interview](https://www.hackerrank.com/domains/tutorials/cracking-the-coding-interview): [Heaps: Find the Running Median](https://www.hackerrank.com/challenges/ctci-find-the-running-median), by implementing BaseHeap and MaxHeap, then MedianHeap. Source to date is available [on GitHub](https://github.com/pbenson/umich-quant/tree/master/python/HackerRank/Running%20Median%20Heap).
 
-2. Update your fork of [Python implementation of multi-factor Monte Carlo](https://github.com/pbenson/umich-quant/tree/master/python/MFMC). If necessary, [download historical S&P data](https://quantquote.com/historical-stock-data) from QuantQuote, on the Free Data tab.
+2. Update your fork of [Python implementation of multi-factor Monte Carlo](https://github.com/pbenson/umich-quant/tree/master/python/MFMC). If necessary, see [QuantQuote’s historical stock data](https://quantquote.com/data/historical-stock/).
 
 3. Questions 3.10 from [Quant interview book](../files/quantTechnicalQuestions/quantTechnicalQuestions.pdf).
 
@@ -44,7 +44,7 @@ sidebar:
 
 ### Feb 24, 2017
 
-1. Via GitHub, get the latest version of our [Python implementation of multi-factor Monte Carlo](https://github.com/pbenson/umich-quant/tree/master/python/MFMC). If necessary, [download historical S&P data](https://quantquote.com/historical-stock-data) from QuantQuote, on the Free Data tab.
+1. Via GitHub, get the latest version of our [Python implementation of multi-factor Monte Carlo](https://github.com/pbenson/umich-quant/tree/master/python/MFMC). If necessary, see [QuantQuote’s historical stock data](https://quantquote.com/data/historical-stock/).
 
 2. We will add MarketUniverse and Market classes, implement simulation.
 
@@ -67,7 +67,7 @@ To prepare:
 
 2. [Install pandas](https://www.jetbrains.com/help/pycharm/2016.3/installing-uninstalling-and-upgrading-packages.html) in PyCharm if necessary.
 
-3. [Download historical S&P data](https://quantquote.com/historical-stock-data) from QuantQuote, on the Free Data tab. Discovered via [Caltech Quantitative Finance Group](http://quant.caltech.edu/historical-stock-data.html), which has some interesting information.
+3. See [QuantQuote’s historical stock data](https://quantquote.com/data/historical-stock/) for coverage and access options.
 
 4. Begin implementation of Multifactor Monte Carlo in Python.
 

@@ -17,8 +17,6 @@ The original Quant Lab workshop notebooks pair starter exercises with worked Pyt
 
 ## Earlier workshop archive
 
-You can find some notebooks here from previous workshops:
-
-<iframe src="https://drive.google.com/embeddedfolderview?id=1ZomC2pPevSqfRPaFAvO7PB6AL1F6fYya#list" style="width:100%; height:600px; border:0;"></iframe>
+Browse [earlier workshop notebooks](https://github.com/israeldi/quantlab/tree/7673cf5088bfa730114e344b3752b3b01150bcc7/notebooks) on yield curves, foreign exchange data, and probability. The [workshop files]({{ "/files/" | relative_url }}) also include handouts and slides.
 
 

@@ -96,7 +96,7 @@ Visit [Website Tutorial](../web_kit/) from Quant Lab.
 
 ### Day 4 (3.5 hours)
 1. Option Pricing Continuous Time Black Scholes [[Lecture](../files/Bootcamp/Wednesday Bootcamp 2019.pdf)]
-2. Python with stochastic processes brownian motion [[Notebook](https://nbviewer.jupyter.org/github/israeldi/quantlab/blob/master/files/Bootcamp/continuous_finance_empty.ipynb)] [[Solution]()]
+2. Python with stochastic processes brownian motion [[Notebook](https://nbviewer.jupyter.org/github/israeldi/quantlab/blob/master/files/Bootcamp/continuous_finance_empty.ipynb)] [[Worked notebook](https://github.com/israeldi/quantlab/blob/7673cf5088bfa730114e344b3752b3b01150bcc7/files/Bootcamp/continuous_finance.ipynb)]
 3. Discuss the [Princeton Quant Trading Conference](http://princetonquanttrading.org) in Chicago on November 2nd.
 4. Introduction to modeling market risk.
 
