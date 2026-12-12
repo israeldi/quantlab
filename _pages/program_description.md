@@ -11,6 +11,8 @@ sidebar:
 ---
 These notes describe the program as recorded in the Quant Lab archive. Visit [U-M’s official Quantitative Finance and Risk Management site](https://sites.lsa.umich.edu/quant/) for the current curriculum, requirements, and admissions information.
 
+[Quantitative Finance and Risk Management program description (archived HTML edition)]({{ '/_pages/program_description.html' | relative_url }})
+
 ## Program Goals
 > The goal of the program is to provide graduates with a strong mathematical background and to develop skills necessary to apply their expertise to the solution of real finance problems.
 

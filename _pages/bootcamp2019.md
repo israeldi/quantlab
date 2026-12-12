@@ -16,6 +16,8 @@ sidebar:
 
 This archive preserves the 2019 agenda. The software and account notes reflect that workshop. For the exercises and worked code, start with the [finance notebooks]({{ '/notebooks/' | relative_url }}). For current campus software access, see [U-M’s Virtual Sites guide](https://its.umich.edu/computing/computers-software/virtual-sites/getting-started).
 
+[2019 bootcamp agenda (archived HTML edition)]({{ '/_pages/bootcamp2019.html' | relative_url }})
+
 ## Bootcamp agenda
 
 ### Day 1 (1.5 hours) Technology Bootcamp:
