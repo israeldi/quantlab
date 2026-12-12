@@ -81,7 +81,7 @@ sidebar:
 
 2. Coding warmup: [Project Euler problem 81](https://projecteuler.net/problem=81). Does this look familiar?
 
-3. We've spent a couple of weeks talking about modeling a set of variables that are jointly normal with identical pairwise correlation, and we built a simulation of it. Let's use it to build a simple tranched credit index. For more depth on tranched credit indices, see this [BIS article](https://www.bis.org/publ/qtrpdf/r_qt0503g.pdf) or this more entertaining [FT report](https://ftalphaville.ft.com/2012/05/16/1002861/recap-and-tranche-primer/) (requires free signup with Alphaville). And here is the code we wrote for [tranched credit indices](https://github.com/pbenson/Quant-python/tree/master/CreditTranches)
+3. We've spent a couple of weeks talking about modeling a set of variables that are jointly normal with identical pairwise correlation, and we built a simulation of it. Let's use it to build a simple tranched credit index. For more depth on tranched credit indices, see this [BIS article](https://www.bis.org/publ/qtrpdf/r_qt0503g.pdf). And here is the code we wrote for [tranched credit indices](https://github.com/pbenson/Quant-python/tree/master/CreditTranches)
 
 4. Market Report. What did Mnuchin and Trump say about the dollar? And is it [time to sell stock](https://www.bloomberg.com/news/articles/2018-01-26/biggest-sell-signal-for-stocks-since-2013-hit-with-record-inflow)?
 
