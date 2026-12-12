@@ -2,8 +2,8 @@
 main:
   - title: "Program Description"
     url: /program/
-  - title: "LSA Math"
-    url: https://lsa.umich.edu/math/graduates/quantitative-finance.html
+  - title: "U-M Quant Program"
+    url: https://sites.lsa.umich.edu/quant/
   - title: "Github"
     icon: "fab fa-fw fa-github"
     url: https://github.com/israeldi/friday-workshop

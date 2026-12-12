@@ -34,7 +34,7 @@ Cloud Storages give you the ability to access and sync your files from anywhere.
 5. Github
 
 ### Virtual Sites
-Access a UM computer remotely right from your home computer! Follow these [instructions](https://documentation.its.umich.edu/node/312) to install and run. This can give you access to hundreds of applications for free including many listed below. 
+Eligible U-M users can run campus software in a browser. Follow the [U-M Virtual Sites setup guide](https://its.umich.edu/computing/computers-software/virtual-sites/getting-started) to select an application or open a Windows desktop.
 
 #### Office 365:
 Download [Office 365](https://www.microsoft.com/en-us/education/products/office)
