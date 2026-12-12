@@ -35,4 +35,4 @@ This page preserves the Winter 2020 workshop agendas. The market report sign-up 
 You have a bucket of unfair coins. Each coin has a probability of getting
 heads, $p$, which is uniformly distributed between zero and one. You pick a coin, and flip it 64 times, getting 48 heads. What is the expected value of $p$ for your coin?
  
-2. Creating Black Scholes [Volatility Surface](https://nbviewer.jupyter.org/github/israeldi/quantlab/blob/master/files/Friday%20Workshop/1_27_20/bs_vol_surface.ipynb)
+2. Creating Black Scholes [Volatility Surface](https://nbviewer.jupyter.org/github/israeldi/quantlab/blob/master/files/Friday%20Workshop/1_27_20/bs_vol_surface.ipynb). [Open the worked Black–Scholes volatility surface notebook](https://github.com/israeldi/quantlab/blob/cafe7c926b19f8fabf0a0855f99ab4d21c570bb1/files/Friday%20Workshop/1_27_20/bs_vol_surface_sol.ipynb).
