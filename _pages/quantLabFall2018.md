@@ -1,6 +1,7 @@
 ---
 layout: single
-title: "Fall 2018"
+title: "Fall 2018 Workshop Agendas"
+description: "Browse the Fall 2018 Quant Lab agendas for Python, historical simulation, and Treasury yield curves."
 permalink: /quantLabFall2018/
 comments: false
 author_profile: false

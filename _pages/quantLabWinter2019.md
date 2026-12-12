@@ -1,6 +1,7 @@
 ---
 layout: single
-title: "Winter 2019"
+title: "Winter 2019 Workshop Agendas"
+description: "Browse the Winter 2019 Quant Lab agendas, market reports, Sudoku code, and SQL practice references."
 permalink: /quantLabWinter2019/
 comments: false
 author_profile: false

@@ -1,6 +1,7 @@
 ---
 layout: single
-title: "Projects"
+title: "Quant Lab Finance Projects"
+description: "Browse archived student projects on portfolio profit and loss and backtesting expected shortfall, with C++ and Python source."
 permalink: /projects/
 comments: false
 author_profile: false

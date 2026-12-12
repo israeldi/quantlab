@@ -1,6 +1,7 @@
 ---
 layout: single
-title: "Tutorial for Building your Own Site"
+title: "GitHub Pages Website Tutorial"
+description: "Read the historical Quant Lab tutorial on publishing a personal website with GitHub Pages and editing site content."
 permalink: /web_kit/
 comments: false
 author_profile: false
@@ -8,6 +9,8 @@ toc: true
 sidebar:
     nav: "docs"
 ---
+This walkthrough preserves the workshop’s original website setup. See the [current GitHub Pages documentation](https://docs.github.com/en/pages) for supported setup and publishing options.
+
 ### 1. Download These Files
 
 - Link to [Repo](https://github.com/israeldi/Web_Kit)

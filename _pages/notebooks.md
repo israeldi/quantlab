@@ -1,6 +1,7 @@
 ---
 layout: single
-title: "Jupyter Notebooks"
+title: "Quant Lab Finance Notebooks"
+description: "Find starter and worked Python notebooks for option pricing, stochastic simulation, and earlier quantitative finance workshops."
 permalink: /notebooks/
 comments: false
 author_profile: false

@@ -1,4 +1,7 @@
 <!-- start custom head snippets -->
+{% if page.classes contains 'quantlab-home' %}
+<link rel="stylesheet" href="{{ '/assets/css/quantlab-home.css' | relative_url }}">
+{% endif %}
   <script type="text/x-mathjax-config">
     MathJax.Hub.Config({
       tex2jax: {

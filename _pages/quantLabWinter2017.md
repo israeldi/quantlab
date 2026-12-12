@@ -1,6 +1,7 @@
 ---
 layout: single
-title: "Winter 2017"
+title: "Winter 2017 Workshop Agendas"
+description: "Browse the Winter 2017 Quant Lab agendas and Monte Carlo portfolio simulation materials."
 permalink: /quantLabWinter2017/
 comments: false
 author_profile: false

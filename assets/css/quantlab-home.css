@@ -1,0 +1,50 @@
+.quantlab-home .archive__item-teaser {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 0.8rem;
+  background: #f1f5f8;
+}
+
+.quantlab-home .archive__item-teaser img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.quantlab-home .feature__item:last-child .archive__item-teaser img {
+  object-fit: contain;
+}
+
+.quantlab-home .archive__item-title {
+  margin-top: 0.7rem;
+}
+
+.quantlab-home .archive__item-body .btn {
+  background-color: #193d59;
+  color: #fff;
+}
+
+.quantlab-home .archive__item-body .btn:hover {
+  background-color: #102941;
+}
+
+.quantlab-home .quantlab-agenda-grid ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.65rem;
+  margin-left: 0;
+  padding-left: 0;
+  list-style-type: none;
+}
+
+.quantlab-home .quantlab-agenda-grid li {
+  padding: 0.65rem 0.9rem;
+  border: 1px solid #dbe3ea;
+  border-radius: 0.6rem;
+  background: #f6f8fa;
+}
+
+.quantlab-home #workshop-agendas {
+  scroll-margin-top: 4rem;
+}

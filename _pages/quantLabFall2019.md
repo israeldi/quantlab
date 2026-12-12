@@ -1,6 +1,7 @@
 ---
 layout: single
-title: "Michigan Quant Lab"
+title: "Fall 2019 Workshop Agendas"
+description: "Browse the Fall 2019 Quant Lab agendas, interview practice, market presentations, and finance notebooks."
 permalink: /quantLabFall2019/
 comments: false
 author_profile: false

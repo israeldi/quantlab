@@ -1,6 +1,7 @@
 ---
 layout: single
-title: "Fall 2017"
+title: "Fall 2017 Workshop Agendas"
+description: "Browse the Fall 2017 Quant Lab meeting agendas, warm-ups, and quantitative finance resources."
 permalink: /quantLabFall2017/
 comments: false
 author_profile: false

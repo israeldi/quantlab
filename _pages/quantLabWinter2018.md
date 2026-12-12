@@ -1,6 +1,7 @@
 ---
 layout: single
-title: "Winter 2018"
+title: "Winter 2018 Workshop Agendas"
+description: "Browse the Winter 2018 Quant Lab agendas, Fermi questions, Java exercises, and credit index modeling materials."
 permalink: /quantLabWinter2018/
 comments: false
 author_profile: false

@@ -1,6 +1,7 @@
 ---
 layout: single
-title: "Winter 2020"
+title: "Winter 2020 Workshop Agendas"
+description: "Browse the Winter 2020 Quant Lab agendas and notebooks for option pricing, volatility surfaces, and credit tranches."
 permalink: /quantLabWinter2020/
 comments: false
 author_profile: false

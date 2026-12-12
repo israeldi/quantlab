@@ -1,6 +1,7 @@
 ---
 layout: single
-title: "Bootcamp 2019 - Welcome!"
+title: "2019 Quant Lab Summer Bootcamp"
+description: "Follow the original summer bootcamp agenda for option pricing, stochastic simulation, market risk, coding exercises, and interview practice."
 permalink: /bootcamp2019/
 comments: false
 author_profile: false
@@ -12,6 +13,8 @@ sidebar:
 <style type="text/css">
     ol { list-style-type: upper-alpha; }
 </style>
+
+This archive preserves the 2019 agenda. The software and account notes reflect that workshop. For the exercises and worked code, start with the [finance notebooks]({{ '/notebooks/' | relative_url }}). For current campus software access, see [U-M’s Virtual Sites guide](https://its.umich.edu/computing/computers-software/virtual-sites/getting-started).
 
 ## Bootcamp agenda
 

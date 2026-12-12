@@ -1,21 +1,15 @@
 # main links
 main:
-  - title: "Program Description"
-    url: /program/
+  - title: "Agendas"
+    url: /#workshop-agendas
+  - title: "Bootcamp"
+    url: /bootcamp2019/
+  - title: "Notebooks"
+    url: /notebooks/
+  - title: "Files"
+    url: /files/
   - title: "U-M Quant Program"
     url: https://sites.lsa.umich.edu/quant/
-  - title: "Github"
-    icon: "fab fa-fw fa-github"
-    url: https://github.com/israeldi/friday-workshop
-  - title: "LinkedIn"
-    icon: "fab fa-fw fa-linkedin"
-    url: https://www.linkedin.com/in/umichquant/
-  # - title: "Sample Posts"
-  #   url: /year-archive/
-  # - title: "Sample Collections"
-  #   url: /collection-archive/
-  #- title: "Sitemap"
-  #  url: /sitemap/
 
 docs:
   - title: '2020'
@@ -56,11 +50,11 @@ docs:
       - title: "Projects"
         url: /projects/
 
-  - title: Github
+  - title: GitHub
     children:
-      - title: "Github"
+      - title: "GitHub"
         url: /github/
-      - title: "Build your Own Site"
+      - title: "GitHub Pages tutorial"
         url: /web_kit/
 
   - title: Files

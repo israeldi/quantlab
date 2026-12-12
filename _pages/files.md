@@ -1,6 +1,7 @@
 ---
 layout: single
-title: "Files"
+title: "Quant Lab Workshop Files"
+description: "Find original Quant Lab handouts, workshop slides, finance reference papers, and links to the notebook archive."
 permalink: /files/
 comments: false
 author_profile: false

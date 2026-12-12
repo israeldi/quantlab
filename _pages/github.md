@@ -1,6 +1,7 @@
 ---
 layout: single
-title: "Github"
+title: "Git and GitHub Workshop Notes"
+description: "Read archived Quant Lab notes on version control, GitHub Desktop workflows, and maintaining a workshop repository."
 permalink: /github/
 comments: false
 author_profile: false
@@ -10,7 +11,7 @@ sidebar:
 ---
 ### What GitHub is for
 
-GitHub is web-hosted source code repository that uses git. Think of it as a file system, with the ability to retrieve past versions of files. You work on local versions of the files. When you want to keep a version of files you've changed, you commit your changes, and the changes are stored in a local databse. When you want your committed changes to be stored on the web, you sync with GitHub.
+Git records changes to files in commits. A commit saves a point in your project history so you can review or recover earlier work. GitHub hosts the repository so collaborators can share those commits. The examples below reflect the workshop’s original GitHub Desktop workflow.
 
 ### How we use GitHub
 
