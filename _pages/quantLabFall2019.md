@@ -35,11 +35,11 @@ marble?
   - Calculate value of barrier option for 3-period binomial model such that $u = 0.1, d = -0.1, r = 0.05, K = 90, B = 100, S_0 = 100$ with payoff: $(S_T - K) * I(S_T < B)$. 
   - Here is a simple game. You get to toss a fair coin now. If it is heads, you get seven dollars 18 months from now. If it is tails, you lose two dollars immediately. The one-year interest rate is 12% per annum. The two-year interest rate is 18% per annum. How much are you prepared to pay to play this game?
   
-2. [Market report](https://drive.google.com/open?id=14as8RbguRpPInalCIFvdgqcyVydhWrkA)
+2. [Download the September 27 market report (PowerPoint)](/quantlab/files/Market%20Reports/Market%20Update%209.27.19.pptx)
 
 3. **Python**:
   - Pandas [Notebook](https://nbviewer.jupyter.org/github/israeldi/quantlab/blob/master/files/Friday%20Workshop/3_pandas_finance.ipynb)
-  - [Solution]()
+  - [Worked pandas finance notebook](https://github.com/israeldi/quantlab/blob/7673cf5088bfa730114e344b3752b3b01150bcc7/files/Friday%20Workshop/3_pandas_finance_solution.ipynb)
 
 ### 2019-09-20
 1. **Quant Interview Questions**
