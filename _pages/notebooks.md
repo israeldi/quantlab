@@ -8,6 +8,15 @@ toc: false
 sidebar:
     nav: "docs"
 ---
+## 2019 Summer Bootcamp notebooks
+
+The original Quant Lab workshop notebooks pair starter exercises with worked Python code. [Follow the Quant Lab Python notebook guide](https://israeldi.github.io/practice/quant-lab-python-notebooks/) to try a one-step binomial example and see what each notebook covers.
+
+- [Discrete finance exercises](https://github.com/israeldi/quantlab/blob/6d5105d65c7d19190b8cda9a1ec7c9cb77e1d3d7/files/Bootcamp/discrete_finance_empty.ipynb) · [Worked discrete finance notebook](https://github.com/israeldi/quantlab/blob/6d5105d65c7d19190b8cda9a1ec7c9cb77e1d3d7/files/Bootcamp/discrete_finance.ipynb)
+- [Continuous finance exercises](https://github.com/israeldi/quantlab/blob/6d5105d65c7d19190b8cda9a1ec7c9cb77e1d3d7/files/Bootcamp/continuous_finance_empty.ipynb) · [Worked continuous finance notebook](https://github.com/israeldi/quantlab/blob/6d5105d65c7d19190b8cda9a1ec7c9cb77e1d3d7/files/Bootcamp/continuous_finance.ipynb)
+
+## Earlier workshop archive
+
 You can find some notebooks here from previous workshops:
 
 <iframe src="https://drive.google.com/embeddedfolderview?id=1ZomC2pPevSqfRPaFAvO7PB6AL1F6fYya#list" style="width:100%; height:600px; border:0;"></iframe>
