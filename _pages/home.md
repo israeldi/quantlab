@@ -28,6 +28,10 @@ feature_row:
 
 {% include feature_row id="intro" type="center" %}
 
+## Practice Fermi estimation
+
+[Try a worked Fermi problem]({{ '/fermi/' | relative_url }}#worked-fermi-problem) and estimate daily campus coffee sales using assumptions, units, and a range.
+
 {% include feature_row %}
 
 {% include feature_row id="feature_row2" type="left" %}

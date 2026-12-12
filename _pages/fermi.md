@@ -29,6 +29,13 @@ As a cross-check, a stand that finishes 1 drink every 2 minutes for 8 hours can 
 
 How many pages does a small campus print room produce in a week? Estimate the number of printers, daily jobs per printer, pages per job, and days open. Keep the units in your calculation, and test what happens if your most uncertain input doubles.
 
+<details>
+  <summary>Check one worked print-room estimate</summary>
+  <p>Suppose the room has 2 printers, each handles 25 jobs per day, the average job is 6 pages, and the room opens 5 days a week.</p>
+  <p>Multiplying 2 printers × 25 jobs per printer per day × 6 pages per job × 5 days per week gives <strong>1,500 pages per week</strong>.</p>
+  <p>If each printer handles 50 jobs per day with the other assumptions held fixed, the estimate doubles to <strong>3,000 pages per week</strong>. To replace a guess with evidence, count the jobs on a few busy and quiet days.</p>
+</details>
+
 ## More Fermi problems and classroom resources
 
 - [Fermi problem on Wikipedia](https://en.wikipedia.org/wiki/Fermi_problem) explains the estimation approach.
