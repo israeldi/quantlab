@@ -63,12 +63,7 @@ atom_feed:
   path                   : # blank (default) uses feed.xml
 search                   : true # true, false (default)
 search_full_content      : true # , false (default)
-search_provider          : "algolia"
-algolia:
-  application_id         : "T6DWTZQOBM" # YOUR_APPLICATION_ID
-  index_name             : "quantlab" # YOUR_INDEX_NAME
-  search_only_api_key    : "4704a544add99d461048379f505940ea" # YOUR_SEARCH_ONLY_API_KEY
-  powered_by             : true # true (default), false
+search_provider          : "lunr"
 # SEO Related
 google_site_verification : _1qiQeNXzCRBYYYjvxEaTw0_-j5cyJl0Jx4u7BWf5fw
 bing_site_verification   : 03A2C753087FBE3612DB1D746CEE1314
@@ -218,7 +213,6 @@ timezone: # https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 # Plugins (previously gems:)
 plugins:
   - jekyll-paginate
-  - jekyll-algolia
   - jekyll-sitemap
   - jekyll-gist
   - jekyll-feed

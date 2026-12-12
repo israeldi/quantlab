@@ -1,75 +1,54 @@
 ---
 layout: null
 ---
+const searchInput = document.getElementById('search');
+const searchResults = document.getElementById('results');
 
-var idx = lunr(function () {
-  this.field('title')
-  this.field('excerpt')
-  this.field('categories')
-  this.field('tags')
-  this.ref('id')
+const index = lunr(function () {
+  this.ref('id');
+  this.field('title', { boost: 5 });
+  this.field('excerpt');
+  this.field('categories');
+  this.field('tags');
 
-  this.pipeline.remove(lunr.trimmer)
-
-  for (var item in store) {
-    this.add({
-      title: store[item].title,
-      excerpt: store[item].excerpt,
-      categories: store[item].categories,
-      tags: store[item].tags,
-      id: item
-    })
-  }
+  store.forEach((record, id) => this.add({ ...record, id }));
 });
 
-console.log( jQuery.type(idx) );
+function createSearchResult(record) {
+  const result = document.createElement('article');
+  result.className = 'archive__item';
 
-$(document).ready(function() {
-  $('input#search').on('keyup', function () {
-    var resultdiv = $('#results');
-    var query = $(this).val().toLowerCase();
-    var result =
-      idx.query(function (q) {
-        query.split(lunr.tokenizer.separator).forEach(function (term) {
-          q.term(term, { boost: 100 })
-          if(query.lastIndexOf(" ") != query.length-1){
-            q.term(term, {  usePipeline: false, wildcard: lunr.Query.wildcard.TRAILING, boost: 10 })
-          }
-          if (term != ""){
-            q.term(term, {  usePipeline: false, editDistance: 1, boost: 1 })
-          }
-        })
-      });
-    resultdiv.empty();
-    resultdiv.prepend('<p class="results__found">'+result.length+' {{ site.data.ui-text[site.locale].results_found | default: "Result(s) found" }}</p>');
-    for (var item in result) {
-      var ref = result[item].ref;
-      if(store[ref].teaser){
-        var searchitem =
-          '<div class="list__item">'+
-            '<article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">'+
-              '<h2 class="archive__item-title" itemprop="headline">'+
-                '<a href="'+store[ref].url+'" rel="permalink">'+store[ref].title+'</a>'+
-              '</h2>'+
-              '<div class="archive__item-teaser">'+
-                '<img src="'+store[ref].teaser+'" alt="">'+
-              '</div>'+
-              '<p class="archive__item-excerpt" itemprop="description">'+store[ref].excerpt.split(" ").splice(0,20).join(" ")+'...</p>'+
-            '</article>'+
-          '</div>';
-      }
-      else{
-    	  var searchitem =
-          '<div class="list__item">'+
-            '<article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">'+
-              '<h2 class="archive__item-title" itemprop="headline">'+
-                '<a href="'+store[ref].url+'" rel="permalink">'+store[ref].title+'</a>'+
-              '</h2>'+
-              '<p class="archive__item-excerpt" itemprop="description">'+store[ref].excerpt.split(" ").splice(0,20).join(" ")+'...</p>'+
-            '</article>'+
-          '</div>';
-      }
-      resultdiv.append(searchitem);
+  const title = document.createElement('h2');
+  title.className = 'archive__item-title';
+  const link = document.createElement('a');
+  link.href = record.url;
+  link.textContent = record.title;
+  title.append(link);
+
+  const excerpt = document.createElement('p');
+  excerpt.className = 'archive__item-excerpt';
+  const words = record.excerpt.split(/\s+/);
+  excerpt.textContent = words.slice(0, 24).join(' ') + (words.length > 24 ? '…' : '');
+
+  result.append(title, excerpt);
+  return result;
+}
+
+searchInput.addEventListener('input', () => {
+  const terms = lunr.tokenizer(searchInput.value).map(token => token.toString()).filter(Boolean);
+  searchResults.replaceChildren();
+  if (!terms.length) {
+    return;
+  }
+
+  const matches = index.query(query => {
+    for (const term of terms) {
+      query.term(term, { boost: 4 });
+      query.term(term, { usePipeline: false, wildcard: lunr.Query.wildcard.TRAILING });
     }
   });
+  const count = document.createElement('p');
+  count.className = 'results__found';
+  count.textContent = matches.length === 1 ? '1 result' : matches.length + ' results';
+  searchResults.append(count, ...matches.map(match => createSearchResult(store[match.ref])));
 });
