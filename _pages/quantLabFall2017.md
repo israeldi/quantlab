@@ -61,7 +61,7 @@ sidebar:
 
 3. Monte Carlo Simulation: [clone the latest code](https://github.com/pbenson/Quant-python). Discuss the summability of IES (incremental expected shortfall).
 
-4. Coherent risk measures, subadditivity, and an example of the failure of VaR to be subadditive.
+4. Coherent risk measures, subadditivity, and an example of the failure of VaR to be subadditive. For related reading and a short default dependence exercise, see the [RiskMetrics Journal guide]({{ '/riskmetrics-journal-winter-2005/' | relative_url }}).
 
 
 ### Oct 6, 2017
