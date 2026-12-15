@@ -3,6 +3,9 @@
 {% include seo.html %}
 
 <link href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ '/feed.xml' | relative_url }}{% endif %}" type="application/atom+xml" rel="alternate" title="{{ site.title }} Feed">
+{% if page.fermi_lesson %}
+<link href="{{ '/fermi/feed.xml' | relative_url }}" type="application/atom+xml" rel="alternate" title="Fermi worked examples">
+{% endif %}
 
 <!-- https://t.co/dKP3o1e -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">

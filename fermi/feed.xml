@@ -1,0 +1,69 @@
+---
+layout: null
+permalink: /fermi/feed.xml
+sitemap: false
+# Dated pages and posts opt in using fermi_lesson: true and a description.
+# This entry is backed by a standalone HTML file outside Jekyll's page set.
+bike_source: /fermi/bike-parking/index.html
+bike_lesson:
+  url: /fermi/bike-parking/
+  title: "How many bike spaces? A Fermi problem"
+  description: "Use an interactive exercise to estimate library bike-parking demand from the arrival rate and how long visitors stay."
+  fermi_published: "2026-12-15T06:14:42Z"
+  fermi_updated: "2026-12-15T08:09:59Z"
+---
+<?xml version="1.0" encoding="UTF-8"?>
+{%- assign feed_url = page.url | absolute_url | xml_escape -%}
+{%- assign now = site.time | date: '%s' | plus: 0 -%}
+{%- assign newest = '2026-12-15T04:56:30Z' -%}
+{%- assign newest_time = newest | date: '%s' | plus: 0 -%}
+{%- assign lessons = site.pages | concat: site.posts | where: 'fermi_lesson', true -%}
+{%- assign bike_file = site.static_files | where: 'path', page.bike_source | first -%}
+{%- if bike_file -%}
+  {%- assign lessons = lessons | push: page.bike_lesson -%}
+{%- endif -%}
+{%- capture entries -%}
+  {%- for lesson in lessons -%}
+    {%- if lesson.published == false or lesson.noindex == true or lesson.redirect_to -%}
+      {%- continue -%}
+    {%- endif -%}
+    {%- assign canonical = lesson.url | absolute_url -%}
+    {%- if lesson.canonical_url and lesson.canonical_url != canonical -%}
+      {%- continue -%}
+    {%- endif -%}
+    {%- assign published = lesson.fermi_published | default: lesson.date -%}
+    {%- assign published_time = published | date: '%s' | plus: 0 -%}
+    {%- if published_time == 0 or published_time > now or lesson.description == nil -%}
+      {%- continue -%}
+    {%- endif -%}
+    {%- assign updated = lesson.fermi_updated | default: published -%}
+    {%- assign updated_time = updated | date: '%s' | plus: 0 -%}
+    {%- if updated_time < published_time or updated_time > now -%}
+      {%- assign updated = published -%}
+      {%- assign updated_time = published_time -%}
+    {%- endif -%}
+    {%- if updated_time > newest_time -%}
+      {%- assign newest = updated -%}
+      {%- assign newest_time = updated_time -%}
+    {%- endif -%}
+    {%- assign title = lesson.fermi_title | default: lesson.title %}
+  <entry>
+    <id>{{ canonical | xml_escape }}</id>
+    <title>{{ title | xml_escape }}</title>
+    <link rel="alternate" href="{{ canonical | xml_escape }}"/>
+    <published>{{ published | date_to_xmlschema }}</published>
+    <updated>{{ updated | date_to_xmlschema }}</updated>
+    <summary>{{ lesson.description | xml_escape }}</summary>
+  </entry>
+  {%- endfor -%}
+{%- endcapture %}
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <id>{{ feed_url }}</id>
+  <title>Fermi worked examples</title>
+  <subtitle>Worked estimates, interactive calculators, and classroom exercises from Quant Lab.</subtitle>
+  <updated>{{ newest | date_to_xmlschema }}</updated>
+  <author><name>Quant Lab</name></author>
+  <link rel="self" type="application/atom+xml" href="{{ feed_url }}"/>
+  <link rel="alternate" type="text/html" href="{{ '/fermi/' | absolute_url | xml_escape }}"/>
+  {{- entries }}
+</feed>

@@ -3,6 +3,10 @@ layout: single
 title: "What Is a Fermi Problem? A Worked Example"
 description: "A Fermi problem estimates an answer from a few assumptions. Work through a coffee stand example and use the calculator to compare demand with serving capacity."
 permalink: /fermi/
+fermi_lesson: true
+fermi_title: "Estimate demand at a campus coffee stand"
+fermi_published: "2026-12-15T04:56:30Z"
+fermi_updated: "2026-12-15T08:20:26Z"
 comments: false
 author_profile: false
 toc: true
@@ -182,6 +186,8 @@ How many pages does a small campus print room produce in a week? Estimate the nu
 </details>
 
 [Try the library bike-parking estimate]({{ '/fermi/bike-parking/' | relative_url }}) to see how an arrival rate and visit length determine the average number of spaces in use.
+
+[Follow new Fermi worked examples in your feed reader]({{ '/fermi/feed.xml' | relative_url }}).
 
 ## More Fermi problems and classroom resources
 
