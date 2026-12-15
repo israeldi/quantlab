@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="An interactive twelve-day exercise about the labels you can use to train a time-series model before its first test prediction.">
+<title>Which rows can train the model?</title>
+<style>
+:root{color-scheme:light;--paper:#f6f3ea;--ink:#172736;--muted:#495a5e;--line:#d1d7cd;--train:#166658;--train-tint:#e4f1e9;--wait:#815017;--wait-tint:#f8ead1;--test:#315a87;--test-tint:#e7edf7}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}main{max-width:72rem;margin:auto;padding:clamp(1rem,4vw,3.3rem)}
+header{max-width:50rem;margin-bottom:2rem}h1,h2{margin:0;line-height:1.04;font-family:Georgia,serif}h1{font-size:clamp(2.75rem,7vw,5.4rem);letter-spacing:-.055em}h2{font-size:clamp(1.6rem,4vw,2.15rem);letter-spacing:-.027em}p{margin:.7rem 0}.intro{font-size:clamp(1.05rem,2vw,1.28rem);max-width:37rem;color:var(--muted);margin-top:1.2rem}
+.workspace{border:1px solid var(--line);background:#fffdf8;border-radius:1.3rem;padding:clamp(.85rem,3.2vw,2.35rem)}.controls{display:flex;flex-wrap:wrap;gap:.85rem 1.7rem;margin-bottom:1.4rem}.controls[hidden]{display:none}.controls fieldset{margin:0;padding:0;border:0;min-inline-size:0}.controls legend{padding:0;font-size:.88rem;font-weight:750;margin-bottom:.43rem}.segments{display:flex;gap:.32rem;flex-wrap:wrap}.segments label{position:relative;cursor:pointer}.segments input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.segments span{display:block;padding:.48rem .68rem;min-width:2.3rem;text-align:center;border:1px solid #687a75;border-radius:.43rem;background:#fff;color:var(--ink);font-size:.89rem;font-weight:650}.segments input:checked+span{background:var(--ink);color:white;border-color:var(--ink)}.segments input:focus-visible+span,a:focus-visible{outline:3px solid var(--test);outline-offset:4px}
+#summary{padding:1.12rem 0;border-block:1px solid var(--line);margin-bottom:.9rem}#summary p{margin:.48rem 0 0;color:var(--muted)}
+.timeline{padding:0;list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.44rem;margin:0}.timeline li{min-height:5.2rem;padding:.62rem .6rem .45rem;border:1px solid currentColor;border-radius:.63rem}.timeline .train{color:var(--train);background:var(--train-tint)}.timeline .waiting{color:var(--wait);background:var(--wait-tint)}.timeline .test{color:var(--test);background:var(--test-tint)}.timeline .prediction{box-shadow:inset 0 0 0 2px currentColor}.timeline strong,.timeline span{display:block}.timeline strong{font-size:1rem}.timeline span{font-size:.74rem;line-height:1.24;margin-top:.2rem}.details{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:2rem}.details p{max-width:34rem;color:var(--muted)}code{white-space:normal;color:var(--train);font-size:.95em}a{color:#174971;text-underline-offset:.19em}.caption{font-size:.82rem;color:var(--muted);margin:.75rem 0 0}.fallback{margin-top:1.2rem}
+@media(max-width:620px){.timeline{grid-template-columns:repeat(3,minmax(0,1fr))}.details{grid-template-columns:1fr;gap:1rem}.controls{gap:.8rem}.controls fieldset{flex:1 1 8.5rem}}
+</style>
+<link rel="canonical" href="https://israeldi.github.io/quantlab/label-gap/">
+<meta property="og:url" content="https://israeldi.github.io/quantlab/label-gap/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Which rows can train the model?">
+<meta property="og:description" content="Change the prediction day or target horizon and see which labels are available when a time-series model trains.">
+</head>
+<body>
+<main>
+<header>
+<h1>Which rows can train the model?</h1>
+<p class="intro">A time-series row can be old enough to train on while its answer still lies in the future. Move the split to see which labels are available when the model makes its first test prediction.</p>
+</header>
+<section class="workspace" aria-label="Interactive training split">
+<div class="controls" hidden>
+<fieldset>
+<legend>Predict before the close of</legend>
+<div class="segments">
+<label><input type="radio" name="prediction-day" value="6"><span>Day 6</span></label>
+<label><input type="radio" name="prediction-day" value="7" checked><span>Day 7</span></label>
+<label><input type="radio" name="prediction-day" value="8"><span>Day 8</span></label>
+<label><input type="radio" name="prediction-day" value="9"><span>Day 9</span></label>
+</div>
+</fieldset>
+<fieldset>
+<legend>Target uses the close</legend>
+<div class="segments">
+<label><input type="radio" name="lookahead" value="1"><span>1 day later</span></label>
+<label><input type="radio" name="lookahead" value="2" checked><span>2 days later</span></label>
+<label><input type="radio" name="lookahead" value="3"><span>3 days later</span></label>
+</div>
+</fieldset>
+</div>
+<div id="summary" role="status" aria-live="polite">
+<h2 id="outcome">4 rows can train the model</h2>
+<p id="explanation">Days 5 and 6 are earlier rows, but their labels depend on closes from day 7 or later.</p>
+</div>
+<ol class="timeline" id="days" aria-label="Twelve fictional days">
+<li class="train"><strong>Day 1</strong><span>Train</span><span>Label at close 3</span></li>
+<li class="train"><strong>Day 2</strong><span>Train</span><span>Label at close 4</span></li>
+<li class="train"><strong>Day 3</strong><span>Train</span><span>Label at close 5</span></li>
+<li class="train"><strong>Day 4</strong><span>Train</span><span>Label at close 6</span></li>
+<li class="waiting"><strong>Day 5</strong><span>Label pending</span><span>Label at close 7</span></li>
+<li class="waiting"><strong>Day 6</strong><span>Label pending</span><span>Label at close 8</span></li>
+<li class="test prediction"><strong>Day 7</strong><span>First test row</span><span>Label at close 9</span></li>
+<li class="test"><strong>Day 8</strong><span>Test</span><span>Label at close 10</span></li>
+<li class="test"><strong>Day 9</strong><span>Test</span><span>Label at close 11</span></li>
+<li class="test"><strong>Day 10</strong><span>Test</span><span>Label at close 12</span></li>
+<li class="test"><strong>Day 11</strong><span>Test</span><span>Label at close 13</span></li>
+<li class="test"><strong>Day 12</strong><span>Test</span><span>Label at close 14</span></li>
+</ol>
+<p class="caption">Features use information available before the row’s close. Some test labels become available after the 12-day timeline.</p>
+</section>
+<div class="details">
+<section>
+<h2>Check the label timestamp</h2>
+<p>For daily observations, train on row <code>day</code> only when <code>day + lookahead &lt; first_test_day</code> in this setup. Equality is too late because the first prediction happens before that day’s close.</p>
+<p>For irregular timestamps, compare the actual label availability time against the time you fit. Apply that check inside each evaluation fold.</p>
+</section>
+<section>
+<h2>Keep reading</h2>
+<p>This fictional example accompanies the <a href="https://israeldi.github.io/projects/pairs-trading-machine-learning/">2019 pairs-trading research archive</a>. It demonstrates a validation rule independently of the historical results.</p>
+<p><a href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html">Read the scikit-learn time-series split documentation</a> to see how a gap excludes rows before a test fold.</p>
+</section>
+</div>
+</main>
+<script>
+const controls = document.querySelector('.controls');
+const timeline = document.getElementById('days');
+const outcome = document.getElementById('outcome');
+const explanation = document.getElementById('explanation');
+
+function render() {
+  const firstTestDay = Number(controls.querySelector('input[name="prediction-day"]:checked').value);
+  const lookahead = Number(controls.querySelector('input[name="lookahead"]:checked').value);
+  const latestTrainDay = firstTestDay - lookahead - 1;
+  const firstWaitingDay = latestTrainDay + 1;
+  const lastWaitingDay = firstTestDay - 1;
+  const waitingText = lookahead === 1 ? 'Day ' + firstWaitingDay : 'Days ' + firstWaitingDay + ' through ' + lastWaitingDay;
+  outcome.textContent = latestTrainDay + ' rows can train the model';
+  explanation.textContent = waitingText + (lookahead === 1 ? ' is an earlier row with a label' : ' are earlier rows with labels') +
+    ' that depend on closes from day ' + firstTestDay + ' or later.';
+
+  const rows = Array.from({ length: 12 }, (_, index) => {
+    const day = index + 1;
+    const row = document.createElement('li');
+    const title = document.createElement('strong');
+    const state = document.createElement('span');
+    const label = document.createElement('span');
+    title.textContent = 'Day ' + day;
+    label.textContent = 'Label at close ' + (day + lookahead);
+    if (day <= latestTrainDay) {
+      row.className = 'train';
+      state.textContent = 'Train';
+    } else if (day < firstTestDay) {
+      row.className = 'waiting';
+      state.textContent = 'Label pending';
+    } else {
+      row.className = day === firstTestDay ? 'test prediction' : 'test';
+      state.textContent = day === firstTestDay ? 'First test row' : 'Test';
+    }
+    row.append(title, state, label);
+    return row;
+  });
+  timeline.replaceChildren(...rows);
+}
+
+controls.addEventListener('change', render);
+controls.hidden = false;
+</script>
+</body>
+</html>
