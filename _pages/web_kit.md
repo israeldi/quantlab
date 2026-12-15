@@ -1,7 +1,7 @@
 ---
 layout: single
 title: "GitHub Pages Website Tutorial"
-description: "Read the historical Quant Lab tutorial on publishing a personal website with GitHub Pages and editing site content."
+description: "Start a personal GitHub Pages site with the Quant Lab Web Kit template, then customize its About page and navigation."
 permalink: /web_kit/
 comments: false
 author_profile: false
@@ -9,16 +9,16 @@ toc: true
 sidebar:
     nav: "docs"
 ---
-This walkthrough preserves the workshop’s original website setup. See the [current GitHub Pages documentation](https://docs.github.com/en/pages) for supported setup and publishing options.
+Use the Quant Lab Web Kit starter to build a personal website with GitHub Pages. The screenshots show the original workshop.
 
 ### 1. Download These Files
 
-- Link to [Repo](https://github.com/israeldi/Web_Kit)
+- [Browse the Web Kit starter files](https://github.com/israeldi/Web_Kit) or [create a repository from the Web Kit template](https://github.com/israeldi/Web_Kit/generate). GitHub asks you to sign in to create the repository.
 
-### 2. Create your Github Page
+### 2. Create your GitHub Page
 
-- Follow the instructions on this [Github Guide](https://guides.github.com/features/pages/) for creating your webpage.
-- Don't worry about a theme. The files we downloaded from the repo will take care of this.
+- For a personal site at `https://<username>.github.io`, use `<username>.github.io` as the repository name, with your GitHub username in lowercase. Use a public repository if you are on GitHub Free.
+- In the repository, open **Settings → Pages** and select **Deploy from a branch**. Choose the branch with your starter files and the `/ (root)` folder. The starter includes the theme files. [GitHub Pages publishing instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site#publishing-from-a-branch).
 
 ### 3. Add Repo to Github Desktop (Recommended)
 - [Download Github Desktop](https://desktop.github.com)
@@ -42,19 +42,17 @@ The main fields to change here are:
 </figure>
 
 ### 5. Edit Your About Page
-Now we can edit the contents of your page. Find the `about.md` file insde of 
-the `_pages` folder. Fill this with all sorts of Markdown Language, which is exactly
-the same syntax you use to edit your Jupyter Notebooks. 
+Edit `_pages/about.md` to introduce yourself and link to your projects. The page uses Markdown.
 
 <figure>
   <img src="{{ '/assets/images/editPage.gif' | relative_url }}" alt="Change Profile Picture">
 </figure>
 
 ### 6. Edit Your Site's Navigation Bar
-- In this case find and edit the `naviation.yml` file inside of `_data` folder.
+- Edit `_data/navigation.yml` to change the labels and destinations in your menu.
 
 ### 7. Commit your changes
-- Remember to commit your changes on Github Desktop in order to update your website page.
+- Commit and push your changes to the branch selected in Pages. Open **Settings → Pages** to find the published site.
 
 ### 8. Sample Websites
 Check out these website profiles using this theme!
