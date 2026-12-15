@@ -1,7 +1,7 @@
 ---
 layout: single
 title: "What Is a Fermi Problem? A Worked Example"
-description: "A Fermi problem uses a few assumptions to estimate an answer. Follow a worked campus coffee example, check the units, and compare a low and high estimate."
+description: "A Fermi problem estimates an answer from a few assumptions. Work through a coffee stand example and use the calculator to compare demand with serving capacity."
 permalink: /fermi/
 comments: false
 author_profile: false
