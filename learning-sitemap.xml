@@ -1,0 +1,43 @@
+---
+layout: null
+permalink: /learning-sitemap.xml
+sitemap: false
+# Standalone HTML enters this list after its self-canonical path is verified.
+static_learning_pages:
+  - /fermi/bike-parking/index.html
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {%- assign routes = '' | split: ',' -%}
+  {%- assign documents = site.pages | concat: site.posts -%}
+  {%- for document in documents -%}
+    {%- if document.sitemap == false or document.published == false or document.noindex == true or document.redirect_to -%}
+      {%- continue -%}
+    {%- endif -%}
+    {%- assign route = document.url -%}
+    {%- assign canonical = route | absolute_url -%}
+    {%- if document.canonical_url and document.canonical_url != canonical -%}
+      {%- continue -%}
+    {%- endif -%}
+    {%- assign parts = route | remove_first: '/' | split: '/' -%}
+    {%- assign section = parts | first -%}
+    {%- assign slug = parts | last -%}
+    {%- assign safe_slug = slug | slugify: 'ascii' -%}
+    {%- assign ending = route | slice: -1, 1 -%}
+    {%- if parts.size == 2 and slug == safe_slug and ending == '/' -%}
+      {%- if section == 'notes' or section == 'fermi' -%}
+        {%- assign routes = routes | push: route -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- for file in site.static_files -%}
+    {%- if page.static_learning_pages contains file.path -%}
+      {%- assign route = file.path | remove_first: 'index.html' -%}
+      {%- assign routes = routes | push: route -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- assign routes = routes | uniq | sort -%}
+  {% for route in routes %}
+  <url><loc>{{ route | absolute_url | xml_escape }}</loc></url>
+  {%- endfor %}
+</urlset>
