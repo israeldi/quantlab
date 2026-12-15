@@ -25,6 +25,151 @@ Try a range for the purchase rate. If 1 in 15 passes leads to a purchase, the sa
 
 As a cross-check, a stand that finishes 1 drink every 2 minutes for 8 hours can serve up to 240 drinks at that rate. Reaching the upper end of the demand estimate would take faster service, more staff, or a longer day. To improve the estimate, count traffic and purchases for several intervals, including a busy period and a quiet one.
 
+<section class="fermi-estimator" id="change-the-assumptions" aria-labelledby="fermi-estimator-heading">
+  <style>
+    .fermi-estimator {
+      --fermi-ink: #183334;
+      --fermi-muted: #425b5b;
+      --fermi-border: #b8cbc4;
+      --fermi-accent: #266955;
+      --fermi-capacity: #335777;
+      background: #f4f8f4;
+      color: var(--fermi-ink);
+      border: 1px solid var(--fermi-border);
+      border-radius: 1rem;
+      padding: clamp(1rem, 4vw, 2rem);
+      margin: 1.5rem 0;
+      box-sizing: border-box;
+    }
+    .fermi-estimator *, .fermi-estimator *::before, .fermi-estimator *::after { box-sizing: inherit; }
+    .fermi-estimator h2 { margin: 0 0 .35rem; line-height: 1.2; }
+    .fermi-estimator p { margin: .4rem 0 .9rem; }
+    .fermi-estimator .fermi-form { margin: 0; }
+    .fermi-estimator .fermi-assumptions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .75rem 1rem;
+      margin: 0 0 .9rem;
+    }
+    .fermi-estimator label { display: grid; gap: .3rem; font-weight: 650; min-width: 0; }
+    .fermi-estimator input {
+      font: inherit;
+      color: var(--fermi-ink);
+      border: 1px solid #6a877c;
+      border-radius: .45rem;
+      background: #fff;
+      padding: .5rem .65rem;
+      width: 100%;
+      min-width: 0;
+      min-height: 44px;
+    }
+    .fermi-estimator input[aria-invalid="true"] { border-color: #962f35; }
+    .fermi-estimator .fermi-presets { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0 0 .9rem; }
+    .fermi-estimator button {
+      padding: .35rem .75rem;
+      min-height: 44px;
+      border: 1px solid #6a877c;
+      border-radius: .55rem;
+      background: #fff;
+      color: var(--fermi-ink);
+      font: inherit;
+      cursor: pointer;
+    }
+    .fermi-estimator button:hover { background: #e6f0e9; }
+    .fermi-estimator :is(button,input):focus-visible { outline: 3px solid #185a76; outline-offset: 3px; }
+    .fermi-estimator .fermi-results { display: grid; gap: .7rem; margin: 0; }
+    .fermi-estimator .fermi-metric { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .25rem 1rem; }
+    .fermi-estimator dt { font-weight: 650; }
+    .fermi-estimator dd { margin: 0; font-variant-numeric: tabular-nums; }
+    .fermi-estimator .fermi-bar { grid-column: 1 / -1; height: .55rem; border-radius: 1rem; background: #dce9e1; overflow: hidden; }
+    .fermi-estimator .fermi-bar span { display: block; height: 100%; border-radius: inherit; background: var(--fermi-accent); }
+    .fermi-estimator .fermi-bar .fermi-capacity { background: var(--fermi-capacity); }
+    .fermi-estimator .fermi-note { color: var(--fermi-muted); }
+    .fermi-estimator .fermi-status { margin: .8rem 0 .35rem; font-weight: 650; }
+    .fermi-estimator .fermi-formula { margin-bottom: 0; color: var(--fermi-muted); font-size: .9em; }
+    @media (max-width: 430px) { .fermi-estimator .fermi-assumptions { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+  <h2 id="fermi-estimator-heading">Change the coffee stand assumptions</h2>
+  <p class="fermi-note">Compare estimated demand with one stand’s serving capacity. All inputs are fictional.</p>
+  <form class="fermi-form" autocomplete="off" novalidate>
+    <div class="fermi-assumptions">
+      <label>Passes per minute <input name="traffic" type="number" min="0" max="1000" step="any" value="3" inputmode="decimal" required></label>
+      <label>Hours open <input name="hours" type="number" min="0.1" max="24" step="any" value="8" inputmode="decimal" required></label>
+      <label>Passes per purchase <input name="purchase" type="number" min="1" max="1000" step="any" value="8" inputmode="decimal" required></label>
+      <label>Minutes per drink <input name="service" type="number" min="0.1" max="120" step="any" value="2" inputmode="decimal" required></label>
+    </div>
+    <div class="fermi-presets" role="group" aria-label="Purchase rate examples">
+      <button type="button" data-fermi-purchase="15">1 in 15 buy</button>
+      <button type="button" data-fermi-purchase="5">1 in 5 buy</button>
+      <button type="reset">Reset assumptions</button>
+    </div>
+  </form>
+  <dl class="fermi-results">
+    <div class="fermi-metric">
+      <dt>Demand</dt><dd><output data-fermi-demand>180 drinks/day</output></dd>
+      <div class="fermi-bar" aria-hidden="true"><span data-fermi-demand-bar style="width:75%"></span></div>
+    </div>
+    <div class="fermi-metric">
+      <dt>Capacity</dt><dd><output data-fermi-capacity>240 drinks/day</output></dd>
+      <div class="fermi-bar" aria-hidden="true"><span class="fermi-capacity" data-fermi-capacity-bar style="width:100%"></span></div>
+    </div>
+  </dl>
+  <p class="fermi-status" role="status" aria-atomic="true">Demand is about 60 drinks/day below capacity.</p>
+  <p class="fermi-formula">Demand = passes per minute × minutes open ÷ passes per purchase.<br>Capacity = minutes open ÷ minutes per drink.</p>
+  <noscript><p>The sample above uses 3 passes per minute, 8 hours, 1 purchase per 8 passes, and 2 minutes per drink.</p></noscript>
+  <script>
+    (() => {
+      const section = document.currentScript.closest('.fermi-estimator');
+      const form = section.querySelector('.fermi-form');
+      const fields = [...form.querySelectorAll('input')];
+      const [demand, capacity] = ['demand', 'capacity'].map(key => section.querySelector(`[data-fermi-${key}]`));
+      const [demandBar, capacityBar] = ['demand', 'capacity'].map(key => section.querySelector(`[data-fermi-${key}-bar]`));
+      const status = section.querySelector('.fermi-status');
+      const number = new Intl.NumberFormat('en', { maximumFractionDigits: 0 });
+      const amount = value => `${number.format(value)} drinks/day`;
+
+      function update() {
+        fields.forEach(field => field.setAttribute('aria-invalid', String(!field.validity.valid || !Number.isFinite(field.valueAsNumber))));
+        const invalid = fields.find(field => field.getAttribute('aria-invalid') === 'true');
+        if (invalid) {
+          demand.textContent = capacity.textContent = '—';
+          demandBar.style.width = capacityBar.style.width = '0%';
+          status.textContent = `${invalid.labels[0].textContent.trim()} needs a value from ${invalid.min} to ${invalid.max}.`;
+          return;
+        }
+        const [traffic, hours, purchase, service] = fields.map(field => field.valueAsNumber);
+        const minutes = hours * 60;
+        const estimatedDemand = traffic * minutes / purchase;
+        const estimatedCapacity = minutes / service;
+        const scale = Math.max(estimatedDemand, estimatedCapacity);
+        const gap = Math.round(estimatedDemand - estimatedCapacity);
+        demand.textContent = amount(estimatedDemand);
+        capacity.textContent = amount(estimatedCapacity);
+        demandBar.style.width = `${100 * estimatedDemand / scale}%`;
+        capacityBar.style.width = `${100 * estimatedCapacity / scale}%`;
+        status.textContent = gap === 0
+          ? 'Demand and capacity are about the same.'
+          : `Demand is about ${amount(Math.abs(gap))} ${gap > 0 ? 'above' : 'below'} capacity.`;
+      }
+
+      form.addEventListener('submit', event => event.preventDefault());
+      form.addEventListener('input', update);
+      form.addEventListener('reset', event => {
+        event.preventDefault();
+        fields.forEach(field => { field.value = field.defaultValue; });
+        update();
+      });
+      for (const button of form.querySelectorAll('[data-fermi-purchase]')) {
+        button.addEventListener('click', () => {
+          form.elements.namedItem('purchase').value = button.dataset.fermiPurchase;
+          update();
+        });
+      }
+      update();
+    })();
+  </script>
+</section>
+
 ## Try your own estimate
 
 How many pages does a small campus print room produce in a week? Estimate the number of printers, daily jobs per printer, pages per job, and days open. Keep the units in your calculation, and test what happens if your most uncertain input doubles.
