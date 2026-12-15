@@ -1,7 +1,7 @@
 ---
 layout: single
-title: "Fermi Problems and a Worked Estimation Example"
-description: "Learn how to solve a Fermi problem using assumptions, units, and a realistic range. Try a worked campus coffee estimate and find classroom problem sets."
+title: "What Is a Fermi Problem? A Worked Example"
+description: "A Fermi problem uses a few assumptions to estimate an answer. Follow a worked campus coffee example, check the units, and compare a low and high estimate."
 permalink: /fermi/
 comments: false
 author_profile: false
