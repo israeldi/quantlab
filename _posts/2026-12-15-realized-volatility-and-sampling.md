@@ -4,6 +4,7 @@ title: "Why a coarser sample can hide an intraday reversal"
 date: 2026-12-15 00:02:00 -0500
 permalink: /notes/realized-volatility-and-sampling/
 description: "Work through two log returns to see why sampled realized volatility can change when the sampling interval changes."
+tags: [quantitative-finance]
 author_profile: false
 share: false
 ---

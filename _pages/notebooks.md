@@ -20,6 +20,8 @@ The original Quant Lab workshop notebooks pair starter exercises with worked Pyt
 
 The bootcamp notebooks start with a model for possible prices. For a hands-on look at measuring price movements from a series of observations, try [Israel Diego’s free realized-volatility exercise](https://israeldi.github.io/quantitative-finance-masterclass/). Run two fictional price paths in Python and see how measuring every 15, 30, or 60 minutes changes the result. The exercise uses Python’s standard library.
 
+[Subscribe to the free quantitative finance lessons](https://israeldi.github.io/portfolio-release-feed/finance/) for new worksheets and practical follow-up exercises.
+
 ## Earlier workshop archive
 
 Browse [earlier workshop notebooks](https://github.com/israeldi/quantlab/tree/7673cf5088bfa730114e344b3752b3b01150bcc7/notebooks) on yield curves, foreign exchange data, and probability. The [workshop files]({{ "/files/" | relative_url }}) also include handouts and slides.

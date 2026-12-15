@@ -41,6 +41,8 @@ feature_row:
 
 [Subscribe to Quant Lab notes in your feed reader]({{ '/feed.xml' | relative_url }}). Start with [a short Fermi estimation problem]({{ '/notes/arrival-rates-and-average-occupancy/' | relative_url }}) or [an example of realized volatility and sampling]({{ '/notes/realized-volatility-and-sampling/' | relative_url }}).
 
+[Follow the free quantitative finance lessons](https://israeldi.github.io/portfolio-release-feed/finance/) for new worked examples on volatility, portfolio simulation, and time-series validation.
+
 ## Workshop agendas
 
 Each agenda preserves the original meeting topics and links to available workshop materials.
