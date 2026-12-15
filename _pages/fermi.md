@@ -191,3 +191,5 @@ How many pages does a small campus print room produce in a week? Estimate the nu
 - [University of Maryland Fermi problems](https://www.physics.umd.edu/perg/fermi/fermi.htm) collects estimation questions from everyday life and physics.
 
 For more practice with assumptions and numerical models, try the [Quant Lab finance notebooks with worked code](/practice/quant-lab-python-notebooks/).
+
+To test another modeling choice, try the [free Python exercise on price sampling](https://israeldi.github.io/quantitative-finance-masterclass/#run-the-example-in-python). It keeps the fictional price path fixed and shows how sampling at different intervals changes the measured volatility.
