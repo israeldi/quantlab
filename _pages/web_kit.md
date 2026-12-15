@@ -53,6 +53,7 @@ Edit `_pages/about.md` to introduce yourself and link to your projects. The page
 
 ### 7. Commit your changes
 - Commit and push your changes to the branch selected in Pages. Open **Settings → Pages** to find the published site.
+- Before you share it, use the [first-publish checklist](https://github.com/israeldi/Web_Kit/blob/master/.github/first-publish-checklist.md) to verify the public URL, replace the sample profile, and check the navigation.
 
 ### 8. Sample Websites
 Check out these website profiles using this theme!
