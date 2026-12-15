@@ -5,6 +5,7 @@ sitemap: false
 # Standalone HTML enters this list after its self-canonical path is verified.
 static_learning_pages:
   - /fermi/bike-parking/index.html
+  - /label-gap/index.html
 ---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
