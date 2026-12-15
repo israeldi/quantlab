@@ -181,6 +181,8 @@ How many pages does a small campus print room produce in a week? Estimate the nu
   <p>If each printer handles 50 jobs per day with the other assumptions held fixed, the estimate doubles to <strong>3,000 pages per week</strong>. To replace a guess with evidence, count the jobs on a few busy and quiet days.</p>
 </details>
 
+[Try the library bike-parking estimate]({{ '/fermi/bike-parking/' | relative_url }}) to see how an arrival rate and visit length determine the average number of spaces in use.
+
 ## More Fermi problems and classroom resources
 
 - [Fermi problem on Wikipedia](https://en.wikipedia.org/wiki/Fermi_problem) explains the estimation approach.

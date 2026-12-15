@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Work through a Fermi estimate for library bike parking. Convert an arrival rate and visit length into the average number of bikes parked at once.">
+  <title>How many bike spaces? A Fermi problem</title>
+  <style>
+    :root { color-scheme:light; --paper:#f6f3e7; --ink:#182722; --muted:#46564e; --rule:#bec9ba; --green:#215a46; --soft:#e6eee1; --white:#fffdf7; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:1rem/1.55 system-ui,sans-serif; background:var(--paper); color:var(--ink); }
+    main { width:min(calc(100% - 2rem), 61rem); margin-inline:auto; padding:2rem 0 3rem; }
+    h1,h2 { font-family:Georgia,serif; font-weight:700; }
+    h1 { font-size:clamp(2.4rem,7vw,4.8rem); letter-spacing:-.055em; line-height:1; margin:0; }
+    h2 { font-size:clamp(1.5rem,4.1vw,2rem); line-height:1.15; margin:0 0 .55rem; }
+    p { margin:.4rem 0 .7rem; }
+    .label { margin:0 0 .8rem; font-size:.91rem; color:var(--green); font-weight:720; }
+    .prompt { max-width:39rem; margin-top:.8rem; font-size:1.13rem; color:var(--muted); }
+    .banner { padding-bottom:.9rem; border-bottom:1px solid var(--rule); }
+    .situation { display:grid; grid-template-columns:1fr minmax(17rem,.75fr); align-items:start; gap:1.3rem; padding:1.35rem 0; }
+    .assumptions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.45rem; margin:.6rem 0; }
+    .assumptions div { min-width:0; padding:.65rem .55rem; background:var(--white); border:1px solid var(--rule); border-radius:.35rem; }
+    dt { font-size:clamp(1.28rem,4vw,1.8rem); font-family:Georgia,serif; color:var(--green); font-weight:bold; line-height:1.15; }
+    dd { margin:.36rem 0 0; color:var(--muted); font-size:.89rem; }
+    .check { border:1px solid var(--rule); background:var(--soft); padding:1.05rem; border-radius:.43rem; }
+    label { font-weight:680; }
+    input,button { color:var(--ink); font:inherit; min-height:2.7rem; }
+    input { padding:.4rem .55rem; border:1px solid #84988a; border-radius:.25rem; background:var(--white); }
+    button { padding:.38rem .8rem; border:1px solid var(--green); background:var(--green); color:white; font-weight:700; border-radius:.25rem; cursor:pointer; }
+    button:hover { background:#164333; }
+    a { color:var(--green); text-underline-offset:.16em; }
+    button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible { outline:3px solid #2c7a64; outline-offset:3px; }
+    .entry { display:flex; flex-wrap:wrap; gap:.45rem; margin:.35rem 0 .5rem; }
+    .entry input { width:7rem; }
+    #feedback { min-height:1.5em; margin-bottom:0; }
+    details { border-block:1px solid var(--rule); margin:0 0 1.2rem; }
+    summary { min-height:2.8rem; padding:.67rem .45rem; font-weight:730; color:var(--green); cursor:pointer; }
+    .solution { padding:.2rem .45rem .7rem; }
+    .solution ol { margin:.35rem 0 .55rem; padding-inline-start:1.45rem; }
+    .solution li + li { margin-top:.42rem; }
+    .scenario { margin:1.25rem 0; }
+    .controls { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.7rem; }
+    .controls label { display:block; }
+    .controls input { display:block; width:100%; margin-top:.35rem; }
+    .scenario form { border:1px solid var(--rule); border-radius:.4rem; background:var(--white); padding:1rem; }
+    .scenario-result { border-top:1px solid var(--rule); margin-top:1rem; padding-top:.65rem; }
+    output { color:var(--green); font-weight:740; }
+    .scenario button { margin-top:.55rem; }
+    footer { border-top:1px solid var(--rule); padding-top:.7rem; }
+    @media (max-width:44rem) { .situation { grid-template-columns:1fr; gap:.8rem; } }
+    @media (max-width:31rem) { .controls { grid-template-columns:1fr; } dd { font-size:.81rem; } main { padding-top:1.4rem; } }
+    @media print { main { width:100%; padding:0; } .check,.scenario form { display:none; } .situation { display:block; } }
+  </style>
+</head>
+<body>
+<main>
+  <header class="banner">
+    <p class="label">A Fermi problem</p>
+    <h1>How many bike spaces?</h1>
+    <p class="prompt">During a busy hour, how many bikes would you expect to be parked at the library at once?</p>
+  </header>
+
+  <section class="situation" aria-labelledby="assumptions-heading">
+    <div>
+      <h2 id="assumptions-heading">Start with three guesses</h2>
+      <dl class="assumptions">
+        <div><dt>80</dt><dd>Visitors arriving per hour</dd></div>
+        <div><dt>20%</dt><dd>Visitors who bike</dd></div>
+        <div><dt>45 min</dt><dd>Average visit length</dd></div>
+      </dl>
+      <p>Assume a steady arrival rate during the busy period and one bike per cyclist.</p>
+    </div>
+    <form class="check" id="answer-form">
+      <label for="answer">How many bikes are parked on average?</label>
+      <div class="entry"><input id="answer" type="number" min="0" step="any" inputmode="decimal" required><button type="submit">Check my answer</button></div>
+      <p id="feedback" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <details id="solution">
+    <summary>Open the worked solution</summary>
+    <div class="solution">
+      <ol>
+        <li><strong>Find the bike arrivals.</strong> 80 visitors/hour × 20% = 16 bikes/hour.</li>
+        <li><strong>Convert the visit length.</strong> 45 minutes ÷ 60 = 0.75 hours.</li>
+        <li><strong>Estimate the bikes parked at once.</strong> 16 bikes/hour × 0.75 hours = <strong>12 bikes on average</strong>.</li>
+      </ol>
+      <p>The hours cancel, leaving a count of bikes. If visits last 90 minutes under the same assumptions, the estimate rises to 24. An average of 12 still allows busier moments. Before choosing a rack size, count occupied spaces during a few busy periods.</p>
+    </div>
+  </details>
+
+  <section class="scenario" aria-labelledby="scenario-heading">
+    <h2 id="scenario-heading">Change the assumptions</h2>
+    <form id="model-form">
+      <div class="controls">
+        <div><label for="arrivals">Visitors per hour</label><input id="arrivals" type="number" value="80" min="0" max="5000" step="1" required></div>
+        <div><label for="share">Visitors who bike (%)</label><input id="share" type="number" value="20" min="0" max="100" step="any" required></div>
+        <div><label for="duration">Average visit (minutes)</label><input id="duration" type="number" value="45" min="0" max="720" step="any" required></div>
+      </div>
+      <div class="scenario-result" aria-live="polite">
+        <p><output id="bike-arrivals" for="arrivals share">16</output> bikes arriving per hour · <output id="bike-count" for="arrivals share duration">12</output> bikes parked on average</p>
+      </div>
+      <button type="reset">Reset the guesses</button>
+    </form>
+  </section>
+  <footer><a href="https://israeldi.github.io/quantlab/fermi/">Learn how to set up a Fermi problem</a></footer>
+</main>
+<script>
+  'use strict';
+  const answerForm = document.getElementById('answer-form');
+  const answer = document.getElementById('answer');
+  const feedback = document.getElementById('feedback');
+  const solution = document.getElementById('solution');
+  answerForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (answer.valueAsNumber === 12) {
+      feedback.textContent = 'Correct. About 12 bikes are parked at a time.';
+      solution.open = true;
+      return;
+    }
+    feedback.textContent = 'First find bike arrivals per hour. Then multiply by the visit length in hours.';
+  });
+  const model = document.getElementById('model-form');
+  const arrivals = document.getElementById('arrivals');
+  const share = document.getElementById('share');
+  const duration = document.getElementById('duration');
+  const bikeArrivals = document.getElementById('bike-arrivals');
+  const bikeCount = document.getElementById('bike-count');
+  const numberFormat = new Intl.NumberFormat('en', { maximumFractionDigits: 2 });
+  function updateEstimate() {
+    if (![arrivals, share, duration].every((input) => input.validity.valid)) {
+      bikeArrivals.value = '—';
+      bikeCount.value = '—';
+      return;
+    }
+    const perHour = arrivals.valueAsNumber * share.valueAsNumber / 100;
+    bikeArrivals.value = numberFormat.format(perHour);
+    bikeCount.value = numberFormat.format(perHour * duration.valueAsNumber / 60);
+  }
+  model.addEventListener('input', updateEstimate);
+  model.addEventListener('submit', (event) => event.preventDefault());
+  model.addEventListener('reset', () => setTimeout(updateEstimate, 0));
+</script>
+</body>
+</html>
