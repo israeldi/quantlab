@@ -37,6 +37,10 @@ feature_row:
 
 [Try a worked Fermi problem]({{ '/fermi/' | relative_url }}#worked-fermi-problem) and estimate daily campus coffee sales using assumptions, units, and a range.
 
+## Follow Quant Lab notes
+
+[Subscribe to Quant Lab notes in your feed reader]({{ '/feed.xml' | relative_url }}). Start with [a short Fermi estimation problem]({{ '/notes/arrival-rates-and-average-occupancy/' | relative_url }}) or [an example of realized volatility and sampling]({{ '/notes/realized-volatility-and-sampling/' | relative_url }}).
+
 ## Workshop agendas
 
 Each agenda preserves the original meeting topics and links to available workshop materials.
